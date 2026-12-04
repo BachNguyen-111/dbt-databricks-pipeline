@@ -35,7 +35,7 @@ SELECT
     search_time AS searched_at,
     {% for keyword in extension_keywords -%}
     array_contains( job_extensions, '{{keyword}}')
-        AS has_{{keyword | lower | replace(" ","_")}}
+        AS has_{{ slugify(keyword) }}
     {{- "," if not loop.last}}
     {% endfor %}
 FROM parsed

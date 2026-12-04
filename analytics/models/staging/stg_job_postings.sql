@@ -27,6 +27,16 @@ SELECT
     REGEXP_REPLACE(job_via, '^via', '') AS source_platform,
     job_posted_at,
     job_salary,
+    {{ parse_salary('min')}} AS salary_min,
+    {{ parse_salary('max') }} AS salary_max,
+        -- pay period from the end: 'a year', 'an hour', ...
+    NULLIF(REGEXP_EXTRACT(job_salary, '(an? (year|hour|month|week|day))$', 1), '') AS pay_period,
+    -- currency: the text before the first digit; nothing there means USD
+    CASE
+        WHEN TRIM(REGEXP_EXTRACT(job_salary, '^([^0-9]*)', 1)) = '' THEN 'USD'
+        ELSE TRIM(REGEXP_EXTRACT(job_salary, '^([^0-9]*)', 1))
+    END AS currency,
+    ({{ parse_salary('min') }} + {{ parse_salary('max') }})/2 AS salary_avg,
     job_schedule_type,
     job_work_from_home,
     search_date,

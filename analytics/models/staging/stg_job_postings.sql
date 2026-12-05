@@ -35,7 +35,7 @@ SELECT
     CASE
         WHEN TRIM(REGEXP_EXTRACT(job_salary, '^([^0-9]*)', 1)) = '' THEN 'USD'
         ELSE TRIM(REGEXP_EXTRACT(job_salary, '^([^0-9]*)', 1))
-    END AS currency,
+    END AS salary_currency,
     ({{ parse_salary('min') }} + {{ parse_salary('max') }})/2 AS salary_avg,
     job_schedule_type,
     job_work_from_home,

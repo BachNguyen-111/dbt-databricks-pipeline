@@ -6,6 +6,8 @@ A **dbt** project on **Databricks** that turns 843,097 raw tech job postings and
 
 > **Note:** This is **v2**. **[v1 (dbt-duckdb-pipeline)](https://github.com/BachNguyen-111/dbt-duckdb-pipeline)** built the same dataset into a single DuckDB file with one staging view and 3 summary tables, and ran it with GitHub Actions. v2 moves the pipeline to the cloud on Databricks and redesigns it as a layered warehouse: staging → intermediate → star-schema marts, with incremental loads, history tracking and a much deeper test suite.
 
+📖 **[Browse the dbt docs](https://bachnguyen-111.github.io/dbt-databricks-pipeline/)**: every model, column, test and the lineage graph.
+
 ## Skills & Features Demonstrated
 
 | Feature | What I Built | Where to Look |
@@ -20,6 +22,7 @@ A **dbt** project on **Databricks** that turns 843,097 raw tech job postings and
 | **Testing** | 19 tests: built-in (`unique`, `not_null`, `relationships`, `accepted_values`), a custom generic test (`non_negative`), a singular test (`assert_salaries_sane`) and a unit test for the salary parser | [`tests/`](analytics/tests/) · [`staging.yml`](analytics/models/staging/staging.yml) · [`marts.yml`](analytics/models/marts/marts.yml) |
 | **Environment separation** | Separate `dev` and `prod` catalogs in Unity Catalog; both read the same shared `raw` catalog, which only the load notebook writes to | [`dbt_project.yml`](analytics/dbt_project.yml) |
 | **Documentation** | Every model and column described in YAML; `persist_docs` writes the descriptions into Databricks as table and column comments | [`*.yml`](analytics/models/) |
+| **Hosted dbt Docs** | Data catalog and interactive lineage graph, generated with `dbt docs generate` and hosted on GitHub Pages | [Live Docs Site](https://bachnguyen-111.github.io/dbt-databricks-pipeline/) |
 | **Dynamic analyses** | `in_demand_skills` ranks skills by demand, optionally filtered by role with `--vars` | [`analyses/`](analytics/analyses/) |
 
 ## Pipeline Overview
@@ -90,7 +93,7 @@ uv run dbt compile --select in_demand_skills --vars '{job_title: "Data Engineer"
 * Schedule `load_raw.py` → `dbt build` → `dbt snapshot` as a nightly **Databricks Job**.
 * Add **CI** that builds and tests changed models on every pull request, as v1 did with GitHub Actions.
 * Run prod with a **service principal** instead of a personal token.
-* Publish the **dbt docs** site and add a dashboard on top of the marts.
+* Add a dashboard on top of the marts.
 
 ## Acknowledgements
 

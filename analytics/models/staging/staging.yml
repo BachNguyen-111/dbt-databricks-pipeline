@@ -57,7 +57,7 @@ models:
           currency filters; averaging across periods or currencies is meaningless.
       - name: pay_period
         description: "Pay period parsed from the salary text: 'a year', 'an hour', 'a month', 'a week' or 'a day'. Null when there is no salary."
-      - name: currency
+      - name: salary_currency
         description: >
           Currency of the salary columns. Leading marker when present ('£', '€', 'CA$', 'SGD', ...);
           a salaried row with no marker is stamped 'USD' - an explicit, documented assumption.

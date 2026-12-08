@@ -9,7 +9,7 @@ SELECT
     -- salary-less postings from total_job_postings. only like units average —
     -- USD yearly — the rest stay out rather than guessed
     AVG(CASE
-        WHEN salary_currency = 'USD' AND pay_period = 'year'
+        WHEN salary_currency = 'USD' AND pay_period = 'a year'
         THEN salary_avg
     END) AS avg_salary_year
 FROM job_postings

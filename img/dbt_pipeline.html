@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 2000px; height: 1120px; background: #0d1017; font-family: 'JetBrains Mono', monospace; color: #e6e6e6; position: relative; overflow: hidden; }
+  .hand { font-family: 'Caveat', cursive; color: #b9b9b9; font-size: 25px; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .panel { position: absolute; border-radius: 22px; background: #16181d; border: 2px solid #2c2f36; }
+  .title { font-weight: 800; font-size: 30px; color: #f2f2f2; display: flex; align-items: center; gap: 14px; }
+  .chip { font-size: 18px; font-weight: 700; color: #5aa7ff; border: 2px solid #2f5f9e; border-radius: 8px; padding: 3px 10px; background: #12223a; }
+  .arrow { position: absolute; height: 24px; display: flex; align-items: center; }
+  .arrow .dots { border-top: 4px dotted #4f8fef; flex: 1; }
+  .arrow .head { width: 0; height: 0; border-top: 12px solid transparent; border-bottom: 12px solid transparent; border-left: 22px solid #4f8fef; }
+  .warrow { position: absolute; width: 0; height: 0; border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 22px solid #e8e8e8; }
+  .layer { position: absolute; border-radius: 16px; border: 2px solid #3a3d45; background: #1b1d22; text-align: center; padding: 10px 10px; }
+  .lhead { border-radius: 10px; font-weight: 800; font-size: 22px; padding: 8px 0; margin-bottom: 8px; }
+  .lsub { font-family: 'Caveat', cursive; font-size: 23px; font-weight: 700; margin-bottom: 12px; }
+  .names { font-size: 15.5px; line-height: 1.75; color: #d0d0d0; }
+  .names b { color: #fff; font-weight: 700; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 6px; margin-left: 4px; vertical-align: 1px; }
+  .t-inc { background: #3b2a12; color: #ffb454; border: 1px solid #7a5520; }
+  .t-eph { background: #222831; color: #9aa7b8; border: 1px solid #3b4552; }
+  .file { width: 74px; height: 92px; position: absolute; background: linear-gradient(#f4f4f4,#d9d9d9); clip-path: polygon(0 0, 72% 0, 100% 24%, 100% 100%, 0 100%); border-radius: 4px; }
+  .tbl { display: inline-block; width: 44px; height: 34px; border: 2px solid #f0c64a; border-radius: 4px; margin: 0 3px; background: repeating-linear-gradient(#2a2410 0 9px, #f0c64a 9px 11px); }
+  .tbl.top { border-top-width: 9px; }
+</style>
+</head>
+<body>
+
+<!-- ============ LEFT: GitHub Release ============ -->
+<div class="panel" style="left:30px; top:300px; width:330px; height:420px; text-align:center; padding-top:34px;">
+  <div class="title" style="justify-content:center; font-size:26px;">
+    <svg width="40" height="40" viewBox="0 0 16 16" fill="#fff"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    GitHub Release
+  </div>
+  <div class="hand" style="margin-top:14px; font-size:23px;">the raw job postings, published as files</div>
+  <div style="position:relative; height:150px; width:160px; margin:26px auto 0;">
+    <div class="file" style="left:14px; top:0; opacity:.55"></div>
+    <div class="file" style="left:36px; top:16px; opacity:.8"></div>
+    <div class="file" style="left:58px; top:32px;"></div>
+    <div style="position:absolute; left:46px; top:104px; background:#12223a; border:2px solid #4f8fef; color:#7db4ff; font-size:13px; font-weight:800; padding:2px 8px; border-radius:6px;">PARQUET</div>
+  </div>
+  <div class="mono" style="font-size:17px; color:#cfcfcf; margin-top:10px;">12 × monthly + 1 skills</div>
+  <div class="mono" style="font-size:15px; color:#7d8290; margin-top:8px;">release: dataset-v1</div>
+</div>
+
+<div class="arrow" style="left:366px; top:498px; width:74px;"><div class="dots"></div><div class="head"></div></div>
+
+<!-- ============ MIDDLE: Databricks ============ -->
+<div class="panel" style="left:446px; top:40px; width:1176px; height:1040px; background:#12141a; border-color:#c8432f;">
+  <div class="title" style="position:absolute; left:40px; top:30px;">
+    <svg width="44" height="44" viewBox="0 0 40 40"><g fill="#ff3621">
+      <path d="M20 4 L36 12 L20 20 L4 12 Z"/>
+      <path d="M4 18 L20 26 L36 18 L36 22 L20 30 L4 22 Z" opacity=".85"/>
+      <path d="M4 27 L20 35 L36 27 L36 31 L20 39 L4 31 Z" opacity=".7"/></g></svg>
+    Databricks
+    <span class="chip" style="color:#ff8a76; border-color:#8a3427; background:#2a1512;">Unity Catalog</span>
+  </div>
+  <div class="hand" style="position:absolute; left:100px; top:84px;">the cloud lakehouse: storage, compute and the SQL warehouse dbt runs on</div>
+
+  <!-- EL strip -->
+  <div class="layer" style="left:40px; top:136px; width:1096px; height:132px; text-align:left; padding:16px 26px; border-color:#3b4a63; background:#161b25;">
+    <div style="display:flex; align-items:center; gap:22px; height:100%;">
+      <div style="width:330px;">
+        <div style="font-weight:800; font-size:21px; color:#7db4ff;">EL · load_raw.py</div>
+        <div class="hand" style="font-size:22px; color:#9fb4d4;">notebook: download + land, untouched</div>
+      </div>
+      <div class="mono" style="font-size:16px; color:#cfd6e2; background:#0f141d; border:2px solid #2f3d55; border-radius:10px; padding:10px 14px;">
+        📁 Volume<br><span style="color:#8a97ab">raw.jobs.files</span>
+      </div>
+      <div class="warrow" style="position:static; border-left-color:#7db4ff;"></div>
+      <div class="mono" style="font-size:16px; color:#cfd6e2; background:#0f141d; border:2px solid #2f3d55; border-radius:10px; padding:10px 14px;">
+        🗄️ raw.jobs <span style="color:#8a97ab">(bronze)</span><br>
+        <span style="color:#8a97ab">raw_job_postings · 843,097 rows</span><br>
+        <span style="color:#8a97ab">raw_job_skills · 3,304,574 rows</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute; left:576px; top:272px; width:4px; height:40px; border-left:4px dotted #4f8fef;"></div>
+  <div style="position:absolute; left:566px; top:306px; width:0; height:0; border-left:12px solid transparent; border-right:12px solid transparent; border-top:20px solid #4f8fef;"></div>
+
+  <!-- dbt box -->
+  <div class="panel" style="left:40px; top:334px; width:1096px; height:670px; background:#17151a; border-color:#e8604a;">
+    <div class="title" style="position:absolute; left:34px; top:26px; color:#ff694b;">
+      <svg width="42" height="42" viewBox="0 0 40 40"><g stroke="#ff694b" stroke-width="7" stroke-linecap="round"><path d="M7 7 L33 33"/><path d="M33 7 L7 33"/></g><circle cx="20" cy="20" r="5" fill="#17151a"/></svg>
+      dbt
+      <span class="chip" style="color:#ffb39f; border-color:#7a3426; background:#2a1612;">v2.0 · Fusion</span>
+    </div>
+    <div class="hand" style="position:absolute; left:36px; top:82px; font-size:26px;">builds the warehouse: models · tests · snapshots · docs, all in git</div>
+
+    <!-- layers -->
+    <div class="layer" style="left:30px; top:140px; width:220px; height:300px; border-color:#6a4a2a;">
+      <div class="lhead" style="background:#4a2f17; color:#ffb067;">sources</div>
+      <div class="lsub" style="color:#ffb067;">raw tables, read in place</div>
+      <div class="names">raw_job_postings<br>raw_job_skills</div>
+      <div class="hand" style="margin-top:22px; font-size:21px; color:#9a8f86;">declared in sources.yml</div>
+    </div>
+    <div class="warrow" style="left:258px; top:276px;"></div>
+
+    <div class="layer" style="left:290px; top:140px; width:240px; height:300px;">
+      <div class="lhead" style="background:#32353c; color:#f0f0f0;">staging</div>
+      <div class="lsub" style="color:#e0e0e0;">views: clean + parse salary</div>
+      <div class="names">stg_job_postings<br>stg_job_skills<br>stg_job_postings_current<br><span class="tag t-eph" style="margin:0">ephemeral</span></div>
+      <div class="hand" style="margin-top:14px; font-size:21px; color:#9a9a9a;">macros: parse_salary · slugify</div>
+    </div>
+    <div class="warrow" style="left:538px; top:276px;"></div>
+
+    <div class="layer" style="left:570px; top:140px; width:200px; height:300px; border-color:#2f4f6a;">
+      <div class="lhead" style="background:#173049; color:#7db4ff;">intermediate</div>
+      <div class="lsub" style="color:#7db4ff;">re-grain once</div>
+      <div class="names">int_skill_<br>observations</div>
+      <div class="hand" style="margin-top:22px; font-size:21px; color:#8396ab;">3.3M rows → 1 per skill</div>
+    </div>
+    <div class="warrow" style="left:778px; top:276px;"></div>
+
+    <div class="layer" style="left:810px; top:140px; width:256px; height:300px; border-color:#6a5a22; background:#1d1b14;">
+      <div class="lhead" style="background:#4a3f12; color:#f0c64a;">marts</div>
+      <div class="lsub" style="color:#f0c64a;">star schema</div>
+      <div class="names">
+        <b>fct_job_postings</b><span class="tag t-inc">incr</span><br>
+        dim_company<br>dim_skill<br>bridge_job_skills
+      </div>
+      <div style="margin-top:12px;"><span class="tbl top"></span><span class="tbl top"></span><span class="tbl top"></span></div>
+    </div>
+
+    <!-- bottom row: seeds, snapshot, tests -->
+    <div class="layer" style="left:30px; top:470px; width:300px; height:168px; border-color:#2f5a3a; background:#151c17; text-align:left; padding:14px 18px;">
+      <div style="font-weight:800; font-size:20px; color:#6fd08c;">🌱 seeds</div>
+      <div class="hand" style="font-size:22px; color:#8fbf9c;">skill taxonomy, kept in git</div>
+      <div class="names" style="margin-top:6px;">skill_categories.csv<br><span style="color:#8a8a8a">1,422 skills → dim_skill</span></div>
+    </div>
+
+    <div class="layer" style="left:350px; top:470px; width:340px; height:168px; border-color:#5a3a6a; background:#1a1520; text-align:left; padding:14px 18px;">
+      <div style="font-weight:800; font-size:20px; color:#c58cf0;">📸 snapshots</div>
+      <div class="hand" style="font-size:22px; color:#ad95c4;">SCD Type 2 history of every job</div>
+      <div class="names" style="margin-top:6px;">job_postings_snapshot<br><span style="color:#8a8a8a">check strategy · 13 watched cols</span></div>
+    </div>
+
+    <div class="layer" style="left:710px; top:470px; width:356px; height:168px; border-color:#2f5a3a; background:#151c17; text-align:left; padding:14px 18px;">
+      <div style="font-weight:800; font-size:20px; color:#6fd08c;">✓ tests · 19</div>
+      <div class="hand" style="font-size:22px; color:#8fbf9c;">run on every dbt build</div>
+      <div class="names" style="margin-top:4px; font-size:14.5px; line-height:1.55;">unique · not_null · relationships<br>accepted_values · non_negative*<br>singular test · unit test</div>
+    </div>
+  </div>
+</div>
+
+<div class="arrow" style="left:1628px; top:498px; width:74px;"><div class="dots"></div><div class="head"></div></div>
+
+<!-- ============ RIGHT: outputs ============ -->
+<div class="panel" style="left:1708px; top:220px; width:262px; height:580px; text-align:center; padding-top:30px;">
+  <div class="title" style="justify-content:center; font-size:27px;">Warehouse</div>
+  <div class="hand" style="margin-top:8px; font-size:24px;">one catalog per environment</div>
+  <div style="margin:22px auto 0; width:110px;">
+    <div style="height:26px; border-radius:50%; background:#e9e9e9; position:relative; z-index:2;"></div>
+    <div style="height:92px; margin-top:-13px; background:linear-gradient(90deg,#9c9c9c,#e6e6e6 45%,#a5a5a5); border-radius:0 0 55px 55px / 0 0 18px 18px;"></div>
+  </div>
+  <div class="mono" style="margin-top:14px; font-size:18px; line-height:1.6;">
+    <span style="color:#7db4ff;">dev</span> <span style="color:#666">·</span> <span style="color:#6fd08c;">prod</span>
+  </div>
+  <div class="mono" style="font-size:14px; color:#8a8f9a; line-height:1.6; margin-top:4px;">staging · intermediate<br>marts · seeds · snapshots</div>
+  <div style="border-top:2px solid #2c2f36; margin:22px 26px 0;"></div>
+  <div class="hand" style="margin-top:14px; font-size:25px; color:#e8e8e8;">ask it questions like:</div>
+  <div class="mono" style="font-size:14px; color:#f0c64a; margin-top:8px; line-height:1.6;">in_demand_skills.sql<br><span style="color:#8a8f9a">top skills per role</span></div>
+</div>
+
+</body>
+</html>

@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from dbt-databricks-pipeline!")
+"""Python package for dbt-databricks-pipeline. The dbt project lives in analytics/."""

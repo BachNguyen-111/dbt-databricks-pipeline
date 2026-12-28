@@ -1,122 +1,105 @@
 models:
   - name: fct_job_postings
-    description: >
-      One row per job posting — latest scrape wins. Incremental (merge on job_id):
-      re-scrapes update in place, new jobs insert.
+    description: "The main table. One row per job, with the latest version of its ad. New jobs are added and known ones updated."
     config:
       meta:
         owner: Bach
         tier: gold
     columns:
       - name: job_id
-        description: Posting id from the scraper; the grain and the merge key.
+        description: "Number of the ad"
         data_tests:
           - unique
           - not_null
       - name: job_title
-        description: Title as posted.
+        description: "Job title in the ad"
       - name: search_term
-        description: >
-          Search that found the posting. Latest scrape wins, so a job re-scraped
-          under a different search carries its most recent term.
+        description: "Job title that was searched for. If an ad came up in several searches, the latest one"
       - name: company_name
-        description: Employer, trimmed upstream; natural key into dim_company.
+        description: "Company"
         data_tests:
             - not_null
             - relationships:
                 arguments:
                   to: ref('dim_company')
-                  field: company_name 
+                  field: company_name
       - name: job_location
-        description: Location text as posted.
+        description: "Place in the ad"
       - name: source_platform
-        description: Posting platform; the scraper's "via " prefix stripped upstream.
+        description: "Website where the ad was"
       - name: job_schedule_type
-        description: Schedule as posted; null when the posting didn't say.
+        description: "Full-time, part-time and so on. Empty if the ad does not say"
       - name: job_work_from_home
-        description: True when the posting is flagged remote.
+        description: "True if the ad is marked as remote"
       - name: search_date
-        description: Date of the winning (latest) scrape; the incremental high-water mark.
+        description: "Day the ad was last found"
       - name: salary_min
-        description: Lower bound parsed from the raw salary text; null when absent or unparseable.
+        description: "Lowest pay in the ad. Empty if there is none"
       - name: salary_max
-        description: Upper bound parsed from the raw salary text; null when absent or unparseable.
+        description: "Highest pay in the ad. If there is only one number, the same as the lowest"
       - name: salary_avg
-        description: >
-          Midpoint of the parsed salary range, unit-agnostic — pair with salary_period
-          and salary_currency filters (the course convention: currency = 'USD' and
-          period = 'year' for comparable annual pay).
+        description: "Middle between lowest and highest. Only compare rows with the same pay_period and salary_currency"
       - name: pay_period
-        description: Pay period parsed from the raw salary text (year, month, week, day, hour).
+        description: "How often it is paid, like 'a year' or 'an hour'"
       - name: salary_currency
-        description: >
-          Currency of the salary columns; 'USD' when no marker was present (documented
-          assumption), null only when the posting has no salary.
+        description: "Money the salary is in. If the ad shows no sign, I assume US dollars"
       - name: has_health_insurance
-        description: Posting extensions mention health insurance.
+        description: "The ad mentions health insurance"
       - name: has_dental_insurance
-        description: Posting extensions mention dental insurance.
+        description: "The ad mentions dental insurance"
       - name: has_paid_time_off
-        description: Posting extensions mention paid time off.
+        description: "The ad mentions paid time off"
       - name: has_no_degree_mentioned
-        description: Posting extensions mention no degree required.
+        description: "The ad does not mention a degree"
 
   - name: dim_company
-    description: One row per company, aggregated from fct_job_postings.
+    description: "One row per company."
     columns:
       - name: company_name
-        description: Natural key; trimmed upstream in staging.
+        description: "Company"
         data_tests:
           - not_null
-          - unique     
+          - unique
       - name: total_job_postings
-        description: Jobs posted by the company (fct is one row per job, so count(*) counts jobs).
+        description: "How many jobs it has in the data"
       - name: avg_salary_year
-        description: >
-          Average salary_avg across the company's USD yearly postings (conditional
-          aggregation — the filter lives in the AVG, so total_job_postings still
-          counts every job); null when none qualify.
+        description: "Average pay. Only counts jobs that give a yearly salary in US dollars. Empty if there are none"
 
   - name: dim_skill
-    description: One row per skill; the seed provides the taxonomy, the data provides the counts.
+    description: "One row per skill, with how many jobs ask for it."
     columns:
       - name: skill_id
-        description: Skill key from the seed.
+        description: "Number of the skill"
         data_tests:
           - not_null
           - unique
       - name: display_name
-        description: Human-readable skill name.
+        description: "Name of the skill"
       - name: category
-        description: Skill category from the seed taxonomy.
+        description: "Kind of skill, like Programming Languages"
       - name: subcategory
-        description: Skill subcategory from the seed taxonomy.
+        description: "More exact kind"
       - name: postings_with_skill
-        description: >
-          Distinct postings observed with this skill; 0 when a seeded skill
-          never appears in the data.
+        description: "How many jobs ask for it. 0 if none does"
 
   - name: bridge_job_skills
-    description: >
-      One row per (job_id, skill_keyword) for jobs present in fct_job_postings.
-      A skill_id repeats on a job when the posting names it two ways (spark, pyspark).
-      Referential integrity guaranteed by construction.
+    description: "Connects jobs and skills. One row per skill in an ad. A skill can show up twice if the ad uses two words for it, like Spark and PySpark."
     columns:
       - name: job_id
-        description: Job carrying the skill; every value exists in fct_job_postings.
+        description: "Number of the ad"
         data_tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('fct_job_postings')
-                field: job_id     
+                field: job_id
       - name: skill_id
-        description: Skill observed on the job; every value exists in dim_skill.
+        description: "Number of the skill"
         data_tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('dim_skill')
-                field: skill_id   
+                field: skill_id
       - name: skill_keyword
-        description: Raw skill keyword, trimmed upstream.
+        description: "The skill as written in the ad"

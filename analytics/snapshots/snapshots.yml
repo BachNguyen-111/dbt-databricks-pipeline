@@ -1,7 +1,7 @@
 snapshots:
   - name: job_postings_snapshot
-    relation: ref('stg_job_postings_current') # source('my_source', 'my_table') or ref('my_model')
-    description: "A snapshot recording changes daily to job_postings"
+    relation: ref('stg_job_postings_current')
+    description: "Every version of every ad. A new row starts when one of the columns below changes."
     config:
       schema: snapshots
       strategy: check

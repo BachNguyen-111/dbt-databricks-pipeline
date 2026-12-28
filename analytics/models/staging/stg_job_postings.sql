@@ -30,9 +30,9 @@ SELECT
     job_salary,
     {{ parse_salary('min')}} AS salary_min,
     {{ parse_salary('max') }} AS salary_max,
-        -- pay period from the end: 'a year', 'an hour', ...
+    -- The end of the text says how often: 'a year', 'an hour'
     NULLIF(REGEXP_EXTRACT(job_salary, '(an? (year|hour|month|week|day))$', 1), '') AS pay_period,
-    -- currency: the text before the first digit; nothing there means USD
+    -- The text before the number says which money. Nothing there means US dollars
     CASE
         WHEN TRIM(REGEXP_EXTRACT(job_salary, '^([^0-9]*)', 1)) = '' THEN 'USD'
         ELSE TRIM(REGEXP_EXTRACT(job_salary, '^([^0-9]*)', 1))

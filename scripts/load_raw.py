@@ -1,17 +1,15 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Load raw — the EL step
-# MAGIC Downloads the course dataset from GitHub **directly into a Unity Catalog Volume**
-# MAGIC (no local files, no drag-and-drop), then lands it as bronze tables.
+# MAGIC # Load the raw job ads
+# MAGIC Downloads the files from GitHub into Databricks and saves them as two tables. Nothing in them is changed.
 # MAGIC
-# MAGIC How to run: import this notebook (Workspace → Import → URL) and **Run all**.
-# MAGIC It runs manually for now. Scheduling it as the first task of a nightly Databricks Job is on the roadmap (see *What's next* in the README).
-# MAGIC Safe to rerun: files already in the Volume are skipped, the raw tables are re-landed.
+# MAGIC To run it, import this file into Databricks as a notebook and press **Run all**.
+# MAGIC You can run it again at any time. Files that are already there are skipped.
 
 # COMMAND ----------
 
 REPO = "lukebarousse/dbt_Analytics_Engineering_Course"
-TAG = "dataset-v1"                       # the course dataset release (pinned)
+TAG = "dataset-v1"
 VOLUME = "/Volumes/raw/jobs/files"
 
 MONTHS = [
@@ -22,15 +20,14 @@ FILES = [f"raw_job_postings_{m}.parquet" for m in MONTHS] + ["raw_job_skills.par
 
 # COMMAND ----------
 
-# the landing zone: the raw catalog + a schema named for the source system (jobs) + a Volume for the files
-# (raw has ONE owner — this notebook; dev and prod both read it)
+# Make a place for the raw data. Only this notebook writes here
 spark.sql("CREATE CATALOG IF NOT EXISTS raw")
 spark.sql("CREATE SCHEMA IF NOT EXISTS raw.jobs")
 spark.sql("CREATE VOLUME IF NOT EXISTS raw.jobs.files")
 
 # COMMAND ----------
 
-# download from the GitHub release straight into the Volume (~85MB total)
+# Download the files (about 85 MB)
 import urllib.request, os
 
 for name in FILES:
@@ -45,7 +42,7 @@ print("Done.")
 
 # COMMAND ----------
 
-# land the bronze tables — raw, untouched, exactly as the scraper delivered them
+# Save them as tables, exactly as they are
 spark.sql(f"""
     CREATE OR REPLACE TABLE raw.jobs.raw_job_postings AS
     SELECT * FROM read_files('{VOLUME}/raw_job_postings_*.parquet', format => 'parquet')
@@ -57,7 +54,7 @@ spark.sql(f"""
 
 # COMMAND ----------
 
-# sanity check — expect 843,097 postings and 3,304,574 skill rows
+# Expected: 843,097 ads and 3,304,574 skill rows
 display(spark.sql("""
     SELECT 'raw_job_postings' AS table, COUNT(*) AS rows FROM raw.jobs.raw_job_postings
     UNION ALL

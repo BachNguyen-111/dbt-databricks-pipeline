@@ -6,9 +6,7 @@ observations AS (
     SELECT * FROM {{ ref('int_skill_observations') }}
 )
 
--- a pure SERVE model: intermediate did the counting, the seed brings the
--- taxonomy; every observed skill_id sits inside the 1,422-row seed, so the
--- seed is the spine
+-- All 1,422 skills, also the ones no job asks for (they get 0)
 SELECT
     skill_id,
     display_name,

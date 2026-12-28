@@ -6,9 +6,7 @@ job_postings AS (
     SELECT * FROM {{ ref('fct_job_postings') }}
 )
 
--- inner join scopes pairs to jobs that made fct. on today's data it drops
--- zero rows — it's here so integrity holds by construction, not by luck,
--- when the data changes
+-- Only keep skills of jobs that are in the main table
 SELECT
     job_id,
     skill_id,

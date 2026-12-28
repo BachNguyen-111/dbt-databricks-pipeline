@@ -1,12 +1,11 @@
--- BACKFILL: a year of nightly `dbt snapshot` runs, compressed into one query.
--- Rebuilds dev.snapshots.job_postings_snapshot at DAILY grain from staging's
--- full scrape log, then `dbt snapshot` takes over as if it had run all along.
--- Paste into the Databricks SQL editor and run once.
--- (How it works, line by line = the advanced-snapshots supporter deep-dive.)
+-- Builds one year of history in one go.
+-- The files already contain a year of repeated searches, so I can see how each ad
+-- changed over time. After this, `dbt snapshot` records new changes the same way.
+-- Run it once in the Databricks SQL editor.
 
 CREATE OR REPLACE TABLE dev.snapshots.job_postings_snapshot AS
 WITH deduped AS (
-    -- one row per job per scrape day (mirrors the snapshot input's pick)
+    -- One row per ad and day, the latest one
     SELECT *
     FROM dev.staging.stg_job_postings
     QUALIFY ROW_NUMBER() OVER (
@@ -16,7 +15,7 @@ WITH deduped AS (
 ),
 
 sigged AS (
-    -- one fingerprint per row over the 13 watched columns
+    -- Turn the 13 columns I watch into one code. Same code, nothing changed
     SELECT *,
         MD5(CONCAT_WS('||',
             COALESCE(job_title, '~'), COALESCE(company_name, '~'),
@@ -34,7 +33,7 @@ sigged AS (
 ),
 
 versions AS (
-    -- keep a row only when the fingerprint differs from the previous scrape
+    -- Keep a row only if the code is different from the time before
     SELECT *
     FROM (
         SELECT *,

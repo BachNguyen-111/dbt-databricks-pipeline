@@ -1,92 +1,81 @@
 models:
   - name: stg_job_postings
-    description: >
-      One row per posting per scrape day - a job re-scraped across days keeps
-      every row. 691,950 rows after the door-drop (the scraper's own error flag).
+    description: "The cleaned ads. One row each time an ad was found, so an ad that stayed online has several rows."
     columns:
       - name: job_id
-        description: The scraper's posting id. Not unique at this grain - one row per posting per scrape day.
+        description: "Number of the ad. Repeats if the ad was found on several days"
         data_tests:
-          - not_null  
+          - not_null
       - name: search_term
-        description: The role the scraper searched for; three values by construction.
+        description: "Job title that was searched for. Only three are possible"
         data_tests:
           - accepted_values:
               arguments:
                 values: ['Data Engineer', 'Data Analyst', 'Data Scientist']
       - name: search_date
-        description: Scrape day.
+        description: "Day the ad was found"
       - name: searched_at
-        description: Scrape timestamp (search_time renamed).
+        description: "Exact time the ad was found"
       - name: search_location
-        description: Location parameter the scraper searched under.
+        description: "Place that was searched"
       - name: job_title
-        description: Posting title as scraped.
+        description: "Job title in the ad"
       - name: company_name
-        description: Employer name, trimmed.
+        description: "Company"
       - name: job_location
-        description: Posting location as scraped.
+        description: "Place in the ad"
       - name: source_platform
-        description: Posting platform (job_via with the 'via ' scraper artifact stripped, ~6.3k rows).
+        description: "Website where the ad was"
       - name: job_schedule_type
-        description: As scraped; 12,252 nulls stay null - documented, not fixed.
+        description: "Full-time, part-time and so on. Empty if the ad does not say"
         data_tests:
           - accepted_values:
               arguments:
                 values: ['Part-time', 'Full-time', 'Contractor', 'Internship']
               config:
-                severity: warn    
+                severity: warn
       - name: job_work_from_home
-        description: True when the posting is flagged remote.
+        description: "True if the ad is marked as remote"
       - name: job_posted_at
-        description: Raw relative posted time ('10 hours ago'), kept unparsed - search_date carries the time axis; parsing it is a supporter exercise.
+        description: "When it was posted, as text, like '10 hours ago'"
       - name: job_salary
-        description: Raw salary text, unparsed for now.
+        description: "The pay as written in the ad"
       - name: salary_min
-        description: Lower bound parsed from the salary text; the single value when the posting gives no range.
+        description: "Lowest pay in the ad. Empty if there is none"
         data_tests:
-          - non_negative    
+          - non_negative
       - name: salary_max
-        description: Upper bound parsed from the salary text; the single value when the posting gives no range.
+        description: "Highest pay in the ad. If there is only one number, the same as the lowest"
         data_tests:
-          - non_negative  
+          - non_negative
       - name: salary_avg
-        description: >
-          THE standard salary measure: midpoint of the parsed range (a single value is its
-          own range). Deliberately unit-agnostic - always pair it with pay_period and
-          currency filters; averaging across periods or currencies is meaningless.
+        description: "Middle between lowest and highest. Only compare rows with the same pay_period and salary_currency"
       - name: pay_period
-        description: "Pay period parsed from the salary text: 'a year', 'an hour', 'a month', 'a week' or 'a day'. Null when there is no salary."
+        description: "How often it is paid, like 'a year' or 'an hour'"
       - name: salary_currency
-        description: >
-          Currency of the salary columns. Leading marker when present ('£', '€', 'CA$', 'SGD', ...);
-          a salaried row with no marker is stamped 'USD' - an explicit, documented assumption.
-          Null only when the row has no salary at all.
+        description: "Money the salary is in. If the ad shows no sign, I assume US dollars"
       - name: has_health_insurance
-        description: posting lists health insurance among its extensions.
+        description: "The ad mentions health insurance"
       - name: has_dental_insurance
-        description: posting lists dental insurance among its extensions.
+        description: "The ad mentions dental insurance"
       - name: has_paid_time_off
-        description: posting lists paid time off among its extensions.
+        description: "The ad mentions paid time off"
       - name: has_no_degree_mentioned
-        description: posting lists no degree mentioned among its extensions.
+        description: "The ad does not mention a degree"
 
   - name: stg_job_skills
-    description: >
-      One row per (job_id, skill_keyword), straight off the raw table.
-      A skill_id repeats on a job when the posting names it two ways (spark, pyspark).
-      Deliberately boring; rename, order, trim is the discipline working.
+    description: "The skills found in each ad, with extra spaces removed. One row per skill in an ad."
     columns:
       - name: job_id
-        description: Every row's parent exists in stg_job_postings - the export's join guarantees it.
+        description: "Number of the ad"
       - name: skill_id
-        description: Skill key; the human-readable text rides in skill_keyword.
+        description: "Number of the skill"
       - name: skill_keyword
-        description: Skill text as extracted, trimmed.
+        description: "The skill as written in the ad"
 
 unit_tests:
   - name: test_parse_salary_shape
-    description: "This handles a range, a single value, and no salary at all"
+    description: "Can it read a range, a single number, and no salary at all?"
     model: stg_job_postings
     given:
       - input: source('jobs', 'raw_job_postings')

@@ -14,7 +14,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/58/c3/9dec1603fb0ee2bbd
 [[package]]
 name = "dbt-databricks-pipeline"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "dbt" },
 ]
